@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renves Wheels | عجلات الكريديت</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body { background: #0f051d; color: white; text-align: center; font-family: sans-serif; display: flex; flex-direction: column; justify-content: center; min-height: 100vh; margin: 0; }
+        .container { padding: 20px; }
+        .wheel-section { background: rgba(125, 42, 232, 0.1); border: 2px solid #7d2ae8; border-radius: 20px; padding: 25px; margin: 15px auto; max-width: 380px; transition: 0.3s; }
+        .premium { border-color: #ff4500; background: rgba(255, 69, 0, 0.1); }
+        h1 { color: #7d2ae8; text-shadow: 0 0 10px rgba(125, 42, 232, 0.5); }
+        button { background: #7d2ae8; color: white; border: none; padding: 15px; border-radius: 12px; cursor: pointer; font-size: 18px; width: 100%; font-weight: bold; margin-top: 10px; }
+        .premium button { background: #ff4500; }
+        button:active { transform: scale(0.95); }
+        .info { font-size: 14px; color: #bbb; margin-bottom: 10px; }
+        .invite-badge { background: #1a1a1a; padding: 5px 15px; border-radius: 50px; border: 1px solid #333; display: inline-block; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🎡 عجلات الحظ - Renves</h1>
+        
+        <div class="invite-badge">
+            دعواتك الحالية: <span id="inviteCount" style="color: #7d2ae8; font-weight: bold;">0</span>
+        </div>
+
+        <div class="wheel-section">
+            <h3>🎁 اللفة العادية</h3>
+            <p class="info">المتطلب: 1 انفايت</p>
+            <button onclick="spin('normal')">لف العجلة (1 Invite)</button>
+        </div>
+
+        <div class="wheel-section premium">
+            <h3>💎 اللفة المميزة</h3>
+            <p class="info">المتطلب: 2 انفايت</p>
+            <button onclick="spin('premium')">لف المميزة (2 Invites)</button>
+        </div>
+    </div>
+
+    <script>
+        // عدد الانفايت (تقدر تغيره هنا للتجربة أو نربطه بالبوت لاحقاً)
+        let userInvites = 0; 
+
+        // قائمة جوائز الكريديت اللي طلبتها
+        const normalPrizes = ["900k كريديت 💰", "1.5m كريديت 💰", "2m كريديت 💰", "2.5m كريديت 💰", "3m كريديت 💰"];
+        const premiumPrizes = ["1m كريديت 💎", "1.5m كريديت 💎", "3m كريديت 💎", "3.5m كريديت 💎"];
+
+        function spin(type) {
+            if (type === 'normal') {
+                if (userInvites >= 1) {
+                    showLoading(normalPrizes);
+                } else {
+                    Swal.fire('نقص دعوات!', 'تحتاج 1 انفايت على الأقل للفة العادية', 'error');
+                }
+            } else if (type === 'premium') {
+                if (userInvites >= 2) {
+                    showLoading(premiumPrizes);
+                } else {
+                    Swal.fire('نقص دعوات!', 'العجلة المميزة تفتح بـ 2 انفايت فقط!', 'warning');
+                }
+            }
+        }
+
+        function showLoading(prizeList) {
+            Swal.fire({
+                title: 'جاري لف العجلة...',
+                html: 'انتظر حظك الجميل الحين ✨',
+                timer: 2000,
+                timerProgressBar: true,
+                didOpen: () => { Swal.showLoading() }
+            }).then(() => {
+                let win = prizeList[Math.floor(Math.random() * prizeList.length)];
+                Swal.fire({
+                    title: 'مبروووك! 🎉',
+                    text: `لقد ربحت: ${win}`,
+                    icon: 'success',
+                    confirmButtonText: 'كفو!'
+                });
+            });
+        }
+    </script>
+</body>
+  </html>
+  
